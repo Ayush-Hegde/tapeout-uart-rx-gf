@@ -44,7 +44,7 @@ Both print `TESTS=8 PASS=8 FAIL=0` when everything passes.
 
 The `gl_test` job in the gds GitHub workflow runs these same tests on the hardened netlist after every push.
 
-To run it locally, you need the SKY130 PDK (set `PDK_ROOT`). Copy the gate-level netlist produced by hardening to
+To run it locally, you need the GF180MCU PDK (set `PDK_ROOT`). Copy the gate-level netlist produced by hardening to
 `gate_level_netlist.v` in this folder, then run:
 
 ```sh

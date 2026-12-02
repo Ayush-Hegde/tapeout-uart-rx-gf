@@ -2,10 +2,13 @@
 
 # 8-Bit UART Receiver (8N1, 9600 baud)
 
-A small [Tiny Tapeout](https://tinytapeout.com) ASIC for the SKY130 process (TTSKY26e shuttle). It receives a standard
+A small [Tiny Tapeout](https://tinytapeout.com) ASIC for the GlobalFoundries GF180MCU process (GF26e shuttle). It receives a standard
 UART serial frame on one pin and outputs the byte on 8 parallel pins, so any USB-to-UART adapter or 3.3 V
 microcontroller can send data to it. It is the companion to the
 [8-bit UART transmitter](https://github.com/Ayush-Hegde/Tapeout).
+
+This is the GF180 port of the [SKY130 UART receiver](https://github.com/Ayush-Hegde/tapeout-uart-rx). The RTL
+and tests are identical; only the PDK and the Tiny Tapeout build settings differ.
 
 - **Frame:** 8N1 (1 start bit, 8 data bits LSB first, no parity, 1 stop bit)
 - **Clock:** 10 MHz
@@ -13,7 +16,7 @@ microcontroller can send data to it. It is the companion to the
 - **Noise rejection:** start-bit glitch check and 3-sample majority vote per bit
 - **Status flags:** VALID, FRAME_ERR, BUSY, OVERRUN
 - **Size:** 1x1 tile
-- **Layout viewer:** https://ayush-hegde.github.io/tapeout-uart-rx/
+- **Layout viewer:** https://ayush-hegde.github.io/tapeout-uart-rx-gf/
 - **Datasheet:** [docs/info.md](docs/info.md)
 
 ## How it works
@@ -99,7 +102,7 @@ See the [datasheet](docs/info.md) for details.
 | Floorplan, place, CTS, route | OpenROAD (via LibreLane) |
 | Static timing | OpenSTA |
 | DRC / LVS | Magic / Netgen |
-| PDK | SkyWater SKY130 |
+| PDK | GlobalFoundries GF180MCU (gf180mcuD) |
 
 ## Author
 
